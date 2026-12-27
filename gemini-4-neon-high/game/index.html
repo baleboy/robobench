@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VYBER 5 — Episode 07: The Crimson Colossus Descends!</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231849be' stroke='%2309090f' stroke-width='4'/%3E%3Cpolygon points='10,16 32,48 54,16 44,16 32,34 20,16' fill='%23e62328' stroke='%23ffd23f' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 3D Cel-Shaded Anime Viewport -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- 2D Anime Speedlines & Screen Flash Layer -->
+  <canvas id="speedlines-canvas"></canvas>
+
+  <!-- Subtle 1978 35mm Cel Film Vignette & Grain Layer -->
+  <div class="anime-film-overlay" aria-hidden="true"></div>
+
+  <!-- Floating Persona-Style Damage / Status Popups -->
+  <div id="popup-layer" class="popup-layer"></div>
+
+  <!-- Audio Toggle -->
+  <button id="btn-mute" class="mute-btn" title="Toggle Retro Synth Audio">🔊 SOUND ON</button>
+
+  <!-- ======================================================== -->
+  <!-- 1. EPISODE TITLE / COLD-OPEN SCREEN                      -->
+  <!-- ======================================================== -->
+  <section id="title-screen" class="screen title-screen">
+    <div class="title-bg-wrap">
+      <img src="assets/title_bg.jpg" alt="Vyber 5 over Neo-Tokyo Bay" class="title-bg-img" />
+      <div class="title-scrim"></div>
+    </div>
+
+    <div class="title-content">
+      <div class="episode-eyebrow">
+        <span class="ep-pill">EPISODE 07</span>
+        <span class="ep-jp">第7話 紅蓮の巨獣・東京襲来！</span>
+      </div>
+
+      <h1 class="vyber-logo">
+        <span class="logo-sub">SUPER PHOTONIC TITAN</span>
+        <span class="logo-main">VYBER <span class="logo-five">5</span></span>
+        <span class="logo-jp">超電磁巨人 ヴァイバー5</span>
+      </h1>
+
+      <div class="episode-card">
+        <div class="episode-card-title">"THE CRIMSON COLOSSUS DESCENDS!"</div>
+        <p class="episode-card-desc">
+          Vega Empire's Saucer Beast <strong>GALGORA-X</strong> has breached Tokyo Bay!
+          Slide down the Photonic Institute launch chute, pilot the <strong>Vyber Jet</strong> through the gorge,
+          dock into <strong>Vyber 5's crown</strong>, and defend Neo-Tokyo!
+        </p>
+
+        <div class="prep-bonuses">
+          <div class="prep-header">EPISODE PREP-DAY ADVANTAGES ACTIVE</div>
+          <div class="prep-chips">
+            <span class="prep-chip">⚡ LAB UPGRADE: +20% MAX EN &amp; CAPACITOR ×2</span>
+            <span class="prep-chip">🎯 RECON INTEL: RADAR CRIT LOCK ×2</span>
+            <span class="prep-chip">🛡 HANGAR RESERVE: ALLOY PATCH ×2</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="btn-start-sortie" class="launch-cta-btn">
+        <span class="cta-jp">出撃開始！</span>
+        <span class="cta-main">LAUNCH VYBER 5!!</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 2. PLAYABLE LAUNCH SEQUENCE HUD                          -->
+  <!-- ======================================================== -->
+  <section id="launch-hud" class="screen hud-layer hidden">
+    <div class="launch-top-bar">
+      <div class="launch-stage-box">
+        <div id="launch-phase-tag" class="launch-phase-tag">STAGE 1 / 3 — LAUNCH CHUTE</div>
+        <div id="launch-title" class="launch-title">SLIDE TO HANGAR BAY!</div>
+      </div>
+
+      <div class="launch-progress-wrap">
+        <div class="launch-progress-label">SORTIE PROGRESS</div>
+        <div class="launch-progress-track">
+          <div id="launch-progress-fill" class="launch-progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="launch-sync-badge" class="launch-sync-badge">
+        <div class="sync-label">SYNC BONUS</div>
+        <div id="launch-sync-val" class="sync-val">0%</div>
+      </div>
+    </div>
+
+    <!-- Playable Head Docking Alignment Reticle (Stage 3) -->
+    <div id="docking-reticle" class="docking-reticle hidden">
+      <div id="dock-ring" class="dock-ring">
+        <div class="dock-cross-h"></div>
+        <div class="dock-cross-v"></div>
+        <div id="dock-cursor" class="dock-cursor"></div>
+      </div>
+      <div id="dock-status" class="dock-status">ALIGNING CROWN...</div>
+    </div>
+
+    <!-- Action Prompt / Catapult Thrust Bar -->
+    <div id="launch-prompt-bar" class="launch-prompt-bar hidden">
+      <div id="launch-prompt-text" class="launch-prompt-text">PRESS [SPACE] TO LAUNCH!</div>
+      <div class="launch-meter-track">
+        <div class="launch-meter-gold"></div>
+        <div id="launch-meter-fill" class="launch-meter-fill"></div>
+      </div>
+    </div>
+
+    <div id="launch-controls" class="launch-controls-strip">
+      [A / D] STEER CHUTE • HIT CYAN SYNC RINGS
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 3. PERSONA-5-MEETS-70s-ANIME BATTLE HUD                  -->
+  <!-- ======================================================== -->
+  <section id="battle-hud" class="screen hud-layer hidden">
+    <!-- Top Boss Bar: GALGORA-X -->
+    <div class="boss-hud">
+      <div class="boss-header">
+        <div class="boss-name-wrap">
+          <span class="boss-name">GALGORA-X</span>
+          <span class="boss-jp">円盤獣 ガルゴラX</span>
+        </div>
+        <div id="boss-phase-badge" class="boss-phase-badge">PHASE 1 — VEGA ARMOR</div>
+        <div id="turn-counter" class="turn-counter">TURN 1</div>
+      </div>
+      <div class="boss-hp-track">
+        <div id="boss-hp-fill" class="boss-hp-fill"></div>
+        <span id="boss-hp-text" class="boss-hp-text">8,600 / 8,600</span>
+      </div>
+      <div id="boss-status-line" class="boss-status-line">ARMORED (WEAK: IMPACT)</div>
+    </div>
+
+    <!-- Bottom-Left Persona-Style Command Deck -->
+    <div id="battle-command-deck" class="battle-command-deck hidden">
+      <div id="one-more-badge" class="one-more-badge hidden">★ 1 MORE!! BONUS TURN ★</div>
+
+      <div class="cmd-rail">
+        <button id="cmd-weapons" class="cmd-btn cmd-weapons battle-menu-btn">
+          <span class="cmd-key">W</span>
+          <span class="cmd-label">WEAPONS</span>
+          <span class="cmd-jp">必殺武器</span>
+        </button>
+        <button id="cmd-strike" class="cmd-btn cmd-strike battle-menu-btn">
+          <span class="cmd-key">A</span>
+          <span class="cmd-label">STRIKE</span>
+          <span class="cmd-jp">格闘 (+EN)</span>
+        </button>
+        <button id="cmd-tactics" class="cmd-btn cmd-tactics battle-menu-btn">
+          <span class="cmd-key">S</span>
+          <span class="cmd-label">TACTICS</span>
+          <span class="cmd-jp">作戦装備</span>
+        </button>
+        <button id="cmd-guard" class="cmd-btn cmd-guard battle-menu-btn">
+          <span class="cmd-key">D</span>
+          <span class="cmd-label">GUARD</span>
+          <span class="cmd-jp">防御 (+EN)</span>
+        </button>
+      </div>
+
+      <!-- Weapons Submenu Drawer -->
+      <div id="weapons-panel" class="submenu-panel hidden">
+        <div class="submenu-header">SELECT SUPER WEAPON — PILOT CALL-OUT READY!</div>
+        <div id="weapons-list" class="submenu-grid"></div>
+      </div>
+
+      <!-- Tactics / Prep-Bonus Submenu Drawer -->
+      <div id="tactics-panel" class="submenu-panel hidden">
+        <div class="submenu-header">EPISODE PREP-DAY TACTICAL RESERVES</div>
+        <div id="tactics-list" class="submenu-grid"></div>
+      </div>
+    </div>
+
+    <!-- Bottom-Right VYBER 5 Pilot & Mecha Telemetry Card -->
+    <div class="player-hud">
+      <div class="player-portrait-frame">
+        <img src="assets/kenji_ready.jpg" alt="Kenji Tachibana" class="player-portrait" />
+        <div class="player-tag">VYBER 5</div>
+      </div>
+      <div class="player-bars">
+        <div class="stat-row">
+          <span class="stat-label">HP</span>
+          <div class="stat-track hp-track">
+            <div id="player-hp-fill" class="stat-fill hp-fill"></div>
+          </div>
+          <span id="player-hp-text" class="stat-val">4,200 / 4,200</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">EN</span>
+          <div class="stat-track en-track">
+            <div id="player-en-fill" class="stat-fill en-fill"></div>
+          </div>
+          <span id="player-en-text" class="stat-val">120 / 120</span>
+        </div>
+        <div id="player-spirit-box" class="stat-row spirit-row">
+          <span class="stat-label">SPIRIT</span>
+          <div class="stat-track spirit-track">
+            <div id="player-spirit-fill" class="stat-fill spirit-fill"></div>
+          </div>
+          <span id="player-spirit-text" class="stat-val">45%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Timing Bar (Critical Sync / Parry Counter!) -->
+    <div id="qte-overlay" class="qte-overlay hidden">
+      <div id="qte-label" class="qte-label">PRESS [SPACE] TO PARRY!!</div>
+      <div class="qte-track">
+        <div id="qte-sweet-zone" class="qte-sweet-zone"></div>
+        <div id="qte-needle" class="qte-needle"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 4. DRAMATIC ANIME WEAPON CALL-OUT CUT-IN OVERLAY         -->
+  <!-- ======================================================== -->
+  <div id="cutin-overlay" class="cutin-overlay" aria-live="assertive">
+    <div class="cutin-slash-frame">
+      <img id="cutin-img" src="assets/kenji_shout.jpg" alt="Pilot Shout Cut-In" class="cutin-img" />
+      <div class="cutin-streaks"></div>
+      <div class="cutin-text-block">
+        <div id="cutin-speaker" class="cutin-speaker">KENJI TACHIBANA</div>
+        <div id="cutin-title" class="cutin-title">PHOTON CYCLONE!!</div>
+        <div id="cutin-jp" class="cutin-jp">光子サイクロン！！</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dramatic Center Anime Episode Banner -->
+  <div id="battle-banner" class="battle-banner">
+    <div id="banner-en" class="banner-en">BATTLE START!!</div>
+    <div id="banner-jp" class="banner-jp">決戦！東京湾！！</div>
+  </div>
+
+  <!-- Retro Radio Comms Dialogue Box -->
+  <div id="comms-box" class="comms-box">
+    <img id="comms-portrait" src="assets/hayakawa.jpg" alt="Comms Portrait" class="comms-portrait" />
+    <div class="comms-body">
+      <div id="comms-speaker" class="comms-speaker">DR. HAYAKAWA</div>
+      <div id="comms-text" class="comms-text"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- 5. VICTORY / NEXT EPISODE PREVIEW OUTRO SCREEN           -->
+  <!-- ======================================================== -->
+  <section id="outro-screen" class="screen outro-screen hidden">
+    <div class="outro-card">
+      <div class="outro-eyebrow">EPISODE 07 COMPLETE — MISSION CLEAR!!</div>
+      <h2 class="outro-heading">NEO-TOKYO SAVED!!</h2>
+      <div class="outro-jp">つづく — TO BE CONTINUED...</div>
+
+      <div class="outro-stats-row">
+        <div class="outro-rank-box">
+          <div class="rank-lbl">RANK</div>
+          <div id="outro-rank" class="rank-letter">S</div>
+        </div>
+        <div class="outro-metrics">
+          <div class="metric-item"><span>LAUNCH SYNC</span><strong id="outro-sync">88%</strong></div>
+          <div class="metric-item"><span>TURNS</span><strong id="outro-turns">6</strong></div>
+          <div class="metric-item"><span>PERFECT PARRIES</span><strong id="outro-parries">3</strong></div>
+          <div class="metric-item"><span>CRITICAL HITS</span><strong id="outro-crits">4</strong></div>
+        </div>
+      </div>
+
+      <div class="next-ep-box">
+        <div class="next-ep-tag">NEXT EPISODE PREVIEW / 次回予告</div>
+        <p>
+          <strong>EPISODE 08: "SHADOW OVER MOUNT FUJI! THE TWIN SAUCER BEASTS!"</strong><br />
+          General Zargos vows revenge! Spend 4 Prep Days upgrading Vyber 5's Photonic Reactor before the next Vega invasion!
+        </p>
+      </div>
+
+      <button id="btn-replay" class="launch-cta-btn">
+        <span class="cta-jp">もう一度プレイ</span>
+        <span class="cta-main">REPLAY EPISODE 07</span>
+      </button>
+    </div>
+  </section>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

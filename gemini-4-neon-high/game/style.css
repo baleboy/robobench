@@ -1,0 +1,1376 @@
+/* VYBER 5 — 1978 Japanese Super Robot Anime + Persona 5 Kinetic UI Styling */
+
+:root {
+  --ink: #09090f;
+  --crimson: #e62328;
+  --crimson-dark: #991119;
+  --gold: #ffd23f;
+  --cobalt: #1849be;
+  --cyan: #35e8ff;
+  --ivory: #f7f4eb;
+  --violet: #5a1d8a;
+  --magenta: #ff2266;
+  --font-display: 'Impact', 'Arial Black', 'Hiragino Kaku Gothic Std', sans-serif;
+  --font-ui: 'Trebuchet MS', 'Hiragino Kaku Gothic ProN', 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0a12;
+  color: var(--ivory);
+  font-family: var(--font-ui);
+}
+
+#game-canvas,
+#speedlines-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+#game-canvas {
+  z-index: 1;
+}
+
+#speedlines-canvas {
+  z-index: 15;
+  pointer-events: none;
+}
+
+/* Warm 1978 35mm cel film vignette + crisp subtle scanlines */
+.anime-film-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 18;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 58%, rgba(12, 8, 20, 0.42) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 248, 220, 0.018) 0px,
+      rgba(255, 248, 220, 0.018) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+.hidden {
+  display: none !important;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
+.hud-layer {
+  pointer-events: none;
+}
+
+.hud-layer button {
+  pointer-events: auto;
+}
+
+/* Mute Button */
+.mute-btn {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  z-index: 60;
+  background: var(--ink);
+  color: var(--gold);
+  border: 2.5px solid var(--gold);
+  padding: 6px 12px;
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  transform: skewX(-12deg);
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+}
+
+.mute-btn:hover {
+  background: var(--crimson);
+  color: #fff;
+}
+
+/* ============================================================ */
+/* 1. TITLE / EPISODE COLD OPEN SCREEN                          */
+/* ============================================================ */
+.title-screen {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 36px 56px;
+}
+
+.title-bg-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.title-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+  animation: titlePan 18s ease-in-out infinite alternate;
+}
+
+@keyframes titlePan {
+  0% { transform: scale(1.03) translateX(0); }
+  100% { transform: scale(1.1) translateX(-1.5%); }
+}
+
+.title-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    95deg,
+    rgba(9, 8, 18, 0.90) 0%,
+    rgba(16, 12, 32, 0.72) 45%,
+    rgba(20, 10, 26, 0.18) 80%,
+    rgba(10, 8, 18, 0.35) 100%
+  );
+}
+
+.title-content {
+  max-width: 630px;
+  position: relative;
+  z-index: 2;
+}
+
+.episode-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.ep-pill {
+  background: var(--crimson);
+  color: #fff;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  padding: 5px 14px;
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: skewX(-14deg);
+}
+
+.ep-jp {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--gold);
+  text-shadow: 2px 2px 0 var(--ink);
+  letter-spacing: 0.08em;
+}
+
+.vyber-logo {
+  margin: 0 0 18px 0;
+  line-height: 0.92;
+}
+
+.logo-sub {
+  display: block;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.34em;
+  color: var(--cyan);
+  margin-bottom: 4px;
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+.logo-main {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(58px, 7.5vw, 94px);
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: var(--ivory);
+  -webkit-text-stroke: 3px var(--ink);
+  text-shadow: 6px 6px 0 var(--crimson), 11px 11px 0 var(--ink);
+}
+
+.logo-five {
+  color: var(--gold);
+  font-size: 1.12em;
+  text-shadow: 6px 6px 0 var(--cobalt), 11px 11px 0 var(--ink);
+}
+
+.logo-jp {
+  display: block;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  margin-top: 6px;
+  text-shadow: 3px 3px 0 var(--ink);
+}
+
+.episode-card {
+  background: rgba(14, 16, 34, 0.92);
+  border: 3px solid var(--ivory);
+  box-shadow: 8px 8px 0 var(--crimson), 12px 12px 0 var(--ink);
+  padding: 18px 22px;
+  margin-bottom: 22px;
+  transform: skewX(-4deg);
+}
+
+.episode-card > * {
+  transform: skewX(4deg);
+}
+
+.episode-card-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+.episode-card-desc {
+  margin: 0 0 14px 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #e9e7f4;
+}
+
+.prep-bonuses {
+  border-top: 2px dashed rgba(255, 210, 63, 0.45);
+  padding-top: 10px;
+}
+
+.prep-header {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  color: var(--cyan);
+  margin-bottom: 7px;
+}
+
+.prep-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.prep-chip {
+  background: rgba(24, 73, 190, 0.45);
+  border: 1.5px solid var(--cyan);
+  padding: 4px 9px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.launch-cta-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(180deg, #ff3b30 0%, #c9141b 100%);
+  color: #fff;
+  border: 3.5px solid var(--gold);
+  padding: 13px 40px;
+  transform: skewX(-14deg);
+  box-shadow: 7px 7px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  animation: ctaPulse 1.6s ease-in-out infinite;
+}
+
+.launch-cta-btn > * {
+  transform: skewX(14deg);
+}
+
+.launch-cta-btn:hover {
+  transform: skewX(-14deg) translate(-2px, -2px) scale(1.03);
+  box-shadow: 10px 10px 0 var(--ink);
+  background: linear-gradient(180deg, #ff5840 0%, #e62328 100%);
+}
+
+@keyframes ctaPulse {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(255, 210, 63, 0.4)); }
+  50% { filter: drop-shadow(0 0 22px rgba(255, 210, 63, 0.9)); }
+}
+
+.cta-jp {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 0.22em;
+}
+
+.cta-main {
+  font-family: var(--font-display);
+  font-size: 30px;
+  letter-spacing: 0.08em;
+  text-shadow: 3px 3px 0 var(--ink);
+}
+
+/* ============================================================ */
+/* 2. PLAYABLE LAUNCH SEQUENCE HUD                              */
+/* ============================================================ */
+.launch-top-bar {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  right: 155px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.launch-stage-box {
+  background: var(--ink);
+  border: 3px solid var(--gold);
+  box-shadow: 5px 5px 0 var(--crimson);
+  padding: 8px 18px;
+  transform: skewX(-12deg);
+}
+
+.launch-stage-box > * {
+  transform: skewX(12deg);
+}
+
+.launch-phase-tag {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  color: var(--cyan);
+}
+
+.launch-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.05em;
+  color: var(--gold);
+}
+
+.launch-progress-wrap {
+  flex: 1;
+  max-width: 300px;
+  background: rgba(9, 9, 15, 0.82);
+  border: 2.5px solid var(--ivory);
+  padding: 7px 12px;
+  transform: skewX(-12deg);
+}
+
+.launch-progress-label {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  color: var(--ivory);
+  margin-bottom: 4px;
+}
+
+.launch-progress-track {
+  height: 10px;
+  background: #1d2238;
+  border: 1.5px solid var(--ink);
+  overflow: hidden;
+}
+
+.launch-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--cyan), var(--gold));
+  transition: width 0.12s linear;
+}
+
+.launch-sync-badge {
+  background: var(--cobalt);
+  border: 3px solid var(--ivory);
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 6px 16px;
+  text-align: center;
+  transform: skewX(-12deg);
+}
+
+.launch-sync-badge.pop {
+  animation: syncPop 0.35s ease;
+}
+
+@keyframes syncPop {
+  0% { transform: skewX(-12deg) scale(1); }
+  40% { transform: skewX(-12deg) scale(1.22); background: var(--crimson); }
+  100% { transform: skewX(-12deg) scale(1); }
+}
+
+.sync-label {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+
+.sync-val {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: #fff;
+}
+
+/* Head Docking Reticle */
+.docking-reticle {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.dock-ring {
+  width: 196px;
+  height: 196px;
+  border: 4px dashed var(--cyan);
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 22px rgba(53, 232, 255, 0.45);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.dock-ring.aligned {
+  border-style: solid;
+  border-color: var(--gold);
+  box-shadow: 0 0 34px rgba(255, 210, 63, 0.95);
+}
+
+.dock-cross-h,
+.dock-cross-v {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.dock-cross-h { width: 100%; height: 2px; }
+.dock-cross-v { height: 100%; width: 2px; }
+
+.dock-cursor {
+  width: 42px;
+  height: 42px;
+  border: 4px solid var(--crimson);
+  border-radius: 50%;
+  background: rgba(255, 210, 63, 0.35);
+  box-shadow: 0 0 12px var(--gold);
+}
+
+.dock-status {
+  background: var(--ink);
+  color: var(--gold);
+  border: 2px solid var(--cyan);
+  padding: 5px 16px;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  transform: skewX(-12deg);
+}
+
+/* Launch Prompt Bar (Jump / Catapult / Lock!) */
+.launch-prompt-bar {
+  position: absolute;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%) skewX(-12deg);
+  width: min(560px, 86vw);
+  background: var(--ink);
+  border: 3px solid var(--gold);
+  box-shadow: 7px 7px 0 var(--crimson);
+  padding: 12px 20px;
+  text-align: center;
+}
+
+.launch-prompt-text {
+  font-family: var(--font-display);
+  font-size: 21px;
+  color: var(--gold);
+  letter-spacing: 0.07em;
+  margin-bottom: 8px;
+}
+
+.launch-meter-track {
+  position: relative;
+  height: 16px;
+  background: #1b1f33;
+  border: 2px solid var(--ivory);
+  overflow: hidden;
+}
+
+.launch-meter-gold {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 68%;
+  width: 28%;
+  background: rgba(255, 210, 63, 0.42);
+  border-left: 2px solid var(--gold);
+  border-right: 2px solid var(--gold);
+}
+
+.launch-meter-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--cyan), var(--gold), var(--crimson));
+}
+
+.launch-controls-strip {
+  position: absolute;
+  bottom: 18px;
+  right: 22px;
+  background: rgba(9, 9, 15, 0.86);
+  border: 2px solid var(--cyan);
+  padding: 7px 16px;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--ivory);
+  transform: skewX(-12deg);
+}
+
+/* ============================================================ */
+/* 3. PERSONA-5-MEETS-1978-ANIME BATTLE HUD                     */
+/* ============================================================ */
+.boss-hud {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%) skewX(-10deg);
+  width: min(680px, 76vw);
+  background: rgba(12, 10, 22, 0.92);
+  border: 3px solid var(--crimson);
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 9px 18px 8px;
+}
+
+.boss-hud > * {
+  transform: skewX(10deg);
+}
+
+.boss-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.boss-name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: #fff;
+  letter-spacing: 0.06em;
+  text-shadow: 2px 2px 0 var(--crimson);
+}
+
+.boss-jp {
+  margin-left: 10px;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--gold);
+}
+
+.boss-phase-badge {
+  background: var(--violet);
+  border: 2px solid var(--ivory);
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.boss-phase-badge.overdrive {
+  background: var(--magenta);
+  border-color: var(--gold);
+  animation: pulseFast 0.7s infinite alternate;
+}
+
+@keyframes pulseFast {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.45); }
+}
+
+.turn-counter {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--cyan);
+}
+
+.boss-hp-track {
+  position: relative;
+  height: 20px;
+  background: #231426;
+  border: 2px solid var(--ink);
+  overflow: hidden;
+}
+
+.boss-hp-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #ff1e4d, #ff7b24);
+  transition: width 0.35s ease;
+}
+
+.boss-hp-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 12px;
+  text-shadow: 1.5px 1.5px 0 var(--ink);
+}
+
+.boss-status-line {
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+/* Bottom-Left Persona 5 Angled Command Deck */
+.battle-command-deck {
+  position: absolute;
+  left: 26px;
+  bottom: 24px;
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.one-more-badge {
+  position: absolute;
+  top: -42px;
+  left: 6px;
+  background: var(--gold);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--crimson);
+  padding: 4px 14px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  transform: skewX(-14deg);
+  animation: pulseFast 0.5s infinite alternate;
+}
+
+.cmd-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cmd-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 224px;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--ivory);
+  border: 3px solid var(--ivory);
+  box-shadow: 6px 6px 0 var(--crimson);
+  transform: skewX(-16deg);
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.1s ease;
+}
+
+.cmd-btn:nth-child(2) { margin-left: 12px; }
+.cmd-btn:nth-child(3) { margin-left: 24px; }
+.cmd-btn:nth-child(4) { margin-left: 36px; }
+
+.cmd-btn:hover {
+  background: var(--crimson);
+  border-color: var(--gold);
+  transform: skewX(-16deg) translateX(8px) scale(1.04);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.cmd-weapons {
+  border-color: var(--gold);
+  background: linear-gradient(90deg, #b8141c, #171726);
+}
+
+.cmd-key {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 15px;
+  border: 2px solid var(--ink);
+}
+
+.cmd-label {
+  font-family: var(--font-display);
+  font-size: 21px;
+  letter-spacing: 0.05em;
+}
+
+.cmd-jp {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--gold);
+}
+
+/* Weapons / Tactics Submenu Drawer */
+.submenu-panel {
+  width: min(460px, 46vw);
+  background: rgba(11, 12, 24, 0.96);
+  border: 3px solid var(--gold);
+  box-shadow: 8px 8px 0 var(--ink);
+  padding: 10px 13px;
+  transform: skewX(-4deg);
+  pointer-events: auto;
+}
+
+.submenu-panel > * {
+  transform: skewX(4deg);
+}
+
+.submenu-header {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  color: var(--cyan);
+  margin-bottom: 7px;
+  border-bottom: 2px solid rgba(255, 210, 63, 0.35);
+  padding-bottom: 4px;
+}
+
+.submenu-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 76vh;
+  overflow-y: auto;
+}
+
+.weapon-card {
+  text-align: left;
+  background: #171a30;
+  color: var(--ivory);
+  border: 2px solid #454d75;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: border-color 0.12s, transform 0.1s, background 0.12s;
+}
+
+.weapon-card:hover:not(.disabled) {
+  background: #28172b;
+  border-color: var(--gold);
+  transform: translateX(4px);
+}
+
+.weapon-card.ultimate-card:not(.disabled) {
+  background: linear-gradient(90deg, #5e1818, #3d2808);
+  border-color: var(--gold);
+  box-shadow: 0 0 14px rgba(255, 210, 63, 0.55);
+}
+
+.weapon-card.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.weapon-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.weapon-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+
+.weapon-type {
+  font-size: 10px;
+  font-weight: 900;
+  color: var(--ink);
+  padding: 2px 7px;
+  letter-spacing: 0.1em;
+}
+
+.weapon-jp {
+  font-size: 10.5px;
+  font-weight: 900;
+  color: var(--gold);
+}
+
+.weapon-desc {
+  font-size: 11px;
+  color: #d7daec;
+  margin-top: 1px;
+}
+
+.weapon-cost {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--cyan);
+}
+
+/* Bottom-Right Player Vyber 5 Telemetry Card */
+.player-hud {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(11, 13, 28, 0.94);
+  border: 3px solid var(--ivory);
+  box-shadow: 7px 7px 0 var(--cobalt), 11px 11px 0 var(--ink);
+  padding: 10px 14px;
+  transform: skewX(-10deg);
+}
+
+.player-hud > * {
+  transform: skewX(10deg);
+}
+
+.player-portrait-frame {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  border: 3px solid var(--gold);
+  overflow: hidden;
+  background: #000;
+  flex-shrink: 0;
+}
+
+.player-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.player-tag {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  background: var(--crimson);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 11px;
+  text-align: center;
+  letter-spacing: 0.08em;
+}
+
+.player-bars {
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: 48px 1fr 78px;
+  align-items: center;
+  gap: 7px;
+}
+
+.stat-label {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+}
+
+.stat-track {
+  height: 13px;
+  background: #1b2038;
+  border: 2px solid var(--ink);
+  overflow: hidden;
+}
+
+.stat-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.hp-fill { background: linear-gradient(90deg, #22c55e, #86efac); }
+.en-fill { background: linear-gradient(90deg, #0ea5e9, #38f2ff); }
+.spirit-fill { background: linear-gradient(90deg, #f59e0b, #fde047); }
+
+.spirit-row.max-spirit .spirit-fill {
+  background: linear-gradient(90deg, #ff3b30, #ffd700, #fff);
+  animation: pulseFast 0.55s infinite alternate;
+}
+
+.stat-val {
+  font-size: 11.5px;
+  font-weight: 900;
+  text-align: right;
+  color: #fff;
+}
+
+/* Active QTE Timing Overlay (Crit Sync & Parry Counter!) */
+.qte-overlay {
+  position: absolute;
+  bottom: 122px;
+  left: 50%;
+  transform: translateX(-50%) skewX(-12deg);
+  width: min(560px, 84vw);
+  background: rgba(9, 9, 15, 0.95);
+  border: 3.5px solid var(--gold);
+  box-shadow: 7px 7px 0 var(--crimson);
+  padding: 12px 20px;
+  z-index: 42;
+}
+
+.qte-overlay.qte-parry {
+  border-color: var(--cyan);
+  box-shadow: 7px 7px 0 var(--cobalt);
+}
+
+.qte-label {
+  font-family: var(--font-display);
+  font-size: 22px;
+  text-align: center;
+  color: var(--gold);
+  letter-spacing: 0.07em;
+  margin-bottom: 9px;
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+.qte-overlay.qte-parry .qte-label {
+  color: var(--cyan);
+}
+
+.qte-track {
+  position: relative;
+  height: 22px;
+  background: #1b2038;
+  border: 2.5px solid var(--ivory);
+}
+
+.qte-sweet-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, rgba(255, 210, 63, 0.5), rgba(255, 59, 48, 0.72));
+  border-left: 3px solid var(--gold);
+  border-right: 3px solid var(--gold);
+}
+
+.qte-overlay.qte-parry .qte-sweet-zone {
+  background: linear-gradient(90deg, rgba(53, 232, 255, 0.55), rgba(255, 210, 63, 0.78));
+  border-color: #fff;
+}
+
+.qte-needle {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 10px;
+  margin-left: -5px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  box-shadow: 0 0 14px #fff;
+}
+
+/* ============================================================ */
+/* 4. DRAMATIC ANIMATED PILOT WEAPON CALL-OUT CUT-IN OVERLAY    */
+/* ============================================================ */
+.cutin-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.12s ease;
+}
+
+.cutin-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.cutin-slash-frame {
+  position: relative;
+  width: 112vw;
+  height: clamp(275px, 43vh, 365px);
+  transform: rotate(-4deg) scaleX(0.15);
+  overflow: hidden;
+  border-top: 7px solid var(--gold);
+  border-bottom: 7px solid var(--gold);
+  box-shadow: 0 0 0 6px var(--ink), 0 18px 50px rgba(0, 0, 0, 0.85);
+  background: #14080e;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cutin-overlay.active .cutin-slash-frame {
+  transform: rotate(-4deg) scaleX(1);
+}
+
+.cutin-overlay.theme-villain .cutin-slash-frame {
+  border-color: var(--magenta);
+}
+
+.cutin-overlay.theme-counter .cutin-slash-frame {
+  border-color: var(--cyan);
+}
+
+.cutin-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 66%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 42% 48%;
+}
+
+.cutin-overlay.active .cutin-img {
+  animation: cutinShoutAnim 0.45s steps(4) infinite;
+}
+
+@keyframes cutinShoutAnim {
+  0% { transform: scale(1.06) translate(0px, 0px); filter: contrast(1.12) saturate(1.18); }
+  25% { transform: scale(1.11) translate(-5px, 2px); filter: contrast(1.22) brightness(1.08); }
+  50% { transform: scale(1.08) translate(4px, -3px); filter: contrast(1.15) saturate(1.25); }
+  75% { transform: scale(1.12) translate(-3px, -2px); filter: contrast(1.2) brightness(1.05); }
+  100% { transform: scale(1.06) translate(0px, 0px); }
+}
+
+.cutin-streaks {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(9, 9, 15, 0.08) 0%,
+    rgba(9, 9, 15, 0.05) 45%,
+    rgba(16, 8, 18, 0.82) 60%,
+    rgba(12, 8, 22, 0.96) 72%,
+    rgba(12, 8, 22, 0.98) 100%
+  );
+}
+
+.cutin-text-block {
+  position: absolute;
+  right: 7vw;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: right;
+  max-width: 58vw;
+}
+
+.cutin-speaker {
+  display: inline-block;
+  background: var(--crimson);
+  color: #fff;
+  border: 2.5px solid var(--ink);
+  padding: 3px 14px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  margin-bottom: 6px;
+}
+
+.cutin-overlay.theme-villain .cutin-speaker {
+  background: var(--violet);
+}
+
+.cutin-title {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 6.2vw, 82px);
+  font-style: italic;
+  line-height: 0.95;
+  color: var(--gold);
+  -webkit-text-stroke: 3px var(--ink);
+  text-shadow: 6px 6px 0 var(--crimson), 11px 11px 0 var(--ink);
+  animation: slamIn 0.24s cubic-bezier(0.15, 1.25, 0.35, 1);
+}
+
+.cutin-overlay.theme-villain .cutin-title {
+  color: #ff6be6;
+  text-shadow: 6px 6px 0 var(--violet), 11px 11px 0 var(--ink);
+}
+
+.cutin-overlay.theme-ultimate .cutin-title {
+  color: #fff8a6;
+  text-shadow: 0 0 28px var(--gold), 6px 6px 0 var(--crimson), 12px 12px 0 var(--ink);
+}
+
+.cutin-jp {
+  font-size: clamp(22px, 2.8vw, 36px);
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 0.14em;
+  margin-top: 6px;
+  text-shadow: 3px 3px 0 var(--ink);
+}
+
+@keyframes slamIn {
+  0% { transform: scale(1.65) translateX(80px); opacity: 0; }
+  100% { transform: scale(1) translateX(0); opacity: 1; }
+}
+
+/* Center Battle Episode Banner */
+.battle-banner {
+  position: fixed;
+  top: 22%;
+  left: 50%;
+  transform: translate(-50%, -50%) skewX(-12deg) scale(0.85);
+  z-index: 45;
+  background: var(--ink);
+  border: 4px solid var(--gold);
+  box-shadow: 8px 8px 0 var(--crimson);
+  padding: 12px 38px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.battle-banner.active {
+  opacity: 1;
+  transform: translate(-50%, -50%) skewX(-12deg) scale(1);
+}
+
+.banner-en {
+  font-family: var(--font-display);
+  font-size: 30px;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+}
+
+.banner-jp {
+  font-size: 16px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 0.15em;
+}
+
+/* Radio Comms Dialogue Box — placed cleanly at top-right below mute so Vyber 5 on the left is 100% unobstructed! */
+.comms-box {
+  position: fixed;
+  right: 20px;
+  top: 58px;
+  z-index: 38;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 390px;
+  background: rgba(11, 13, 28, 0.94);
+  border: 3px solid var(--cyan);
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 8px 13px;
+  transform: translateX(125%);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.comms-box.visible {
+  transform: translateX(0);
+}
+
+.comms-portrait {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border: 2.5px solid var(--gold);
+  flex-shrink: 0;
+}
+
+.comms-speaker {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  margin-bottom: 3px;
+}
+
+.comms-text {
+  font-size: 13px;
+  line-height: 1.38;
+  color: var(--ivory);
+}
+
+/* Floating World-to-Screen Battle Popups */
+.popup-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 44;
+  pointer-events: none;
+}
+
+.battle-popup {
+  position: absolute;
+  transform: translate(-50%, -50%) skewX(-12deg);
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-style: italic;
+  white-space: nowrap;
+  -webkit-text-stroke: 2px var(--ink);
+  text-shadow: 4px 4px 0 var(--ink);
+  animation: popupRise 1.4s ease-out forwards;
+}
+
+.dmg-normal { color: #fff; }
+.dmg-weak { color: var(--gold); font-size: 44px; text-shadow: 4px 4px 0 var(--crimson); }
+.dmg-crit { color: #fff475; font-size: 52px; text-shadow: 5px 5px 0 var(--crimson), 0 0 18px var(--gold); }
+.dmg-parry { color: var(--cyan); font-size: 44px; text-shadow: 4px 4px 0 var(--cobalt); }
+.dmg-buff { color: var(--cyan); font-size: 28px; }
+.dmg-heal { color: #52ff91; font-size: 32px; }
+.dmg-enemy { color: #ff4265; font-size: 42px; }
+
+@keyframes popupRise {
+  0% { transform: translate(-50%, -30%) skewX(-12deg) scale(1.45); opacity: 0; }
+  18% { transform: translate(-50%, -60%) skewX(-12deg) scale(1); opacity: 1; }
+  80% { transform: translate(-50%, -105%) skewX(-12deg) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -135%) skewX(-12deg) scale(0.9); opacity: 0; }
+}
+
+/* ============================================================ */
+/* 5. VICTORY / NEXT EPISODE PREVIEW OUTRO SCREEN               */
+/* ============================================================ */
+.outro-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, rgba(16, 12, 30, 0.55), rgba(8, 7, 16, 0.88));
+}
+
+.outro-card {
+  width: min(640px, 90vw);
+  background: rgba(13, 15, 32, 0.96);
+  border: 4px solid var(--gold);
+  box-shadow: 10px 10px 0 var(--crimson), 15px 15px 0 var(--ink);
+  padding: 28px 34px;
+  text-align: center;
+}
+
+.outro-eyebrow {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  color: var(--cyan);
+}
+
+.outro-heading {
+  margin: 6px 0 4px;
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-style: italic;
+  color: var(--gold);
+  -webkit-text-stroke: 2px var(--ink);
+  text-shadow: 5px 5px 0 var(--crimson);
+}
+
+.outro-jp {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--ivory);
+  letter-spacing: 0.16em;
+  margin-bottom: 20px;
+}
+
+.outro-stats-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.outro-rank-box {
+  width: 112px;
+  height: 112px;
+  background: var(--crimson);
+  border: 4px solid var(--gold);
+  box-shadow: 5px 5px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: skewX(-10deg);
+}
+
+.rank-lbl {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+}
+
+.rank-letter {
+  font-family: var(--font-display);
+  font-size: 62px;
+  line-height: 0.95;
+  color: var(--gold);
+  text-shadow: 4px 4px 0 var(--ink);
+}
+
+.outro-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 22px;
+  text-align: left;
+}
+
+.metric-item span {
+  display: block;
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--cyan);
+  letter-spacing: 0.12em;
+}
+
+.metric-item strong {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: #fff;
+}
+
+.next-ep-box {
+  background: rgba(24, 73, 190, 0.25);
+  border: 2px solid var(--cyan);
+  padding: 12px 16px;
+  text-align: left;
+  margin-bottom: 22px;
+  font-size: 13.5px;
+  line-height: 1.48;
+}
+
+.next-ep-tag {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 0.16em;
+  margin-bottom: 4px;
+}

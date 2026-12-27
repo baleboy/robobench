@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;background:#7fa7c9}canvas{display:block}</style><canvas id=c width=1600 height=1200></canvas>
+<script type=module>
+window.mods={}; window.imp=async(p)=>Object.assign(window.mods,await import(p)); window.ctx=document.getElementById('c').getContext('2d'); window.ready=true;
+window.cell=(i,cols,sz,fn)=>{ctx.save();ctx.beginPath();const x=(i%cols)*sz,y=Math.floor(i/cols)*sz;ctx.rect(x,y,sz,sz);ctx.clip();ctx.translate(x,y);ctx.scale(sz/1000,sz/1000);fn(ctx);ctx.restore();};
+</script>

@@ -1,0 +1,101 @@
+@font-face{font-family:"Dela Gothic One";src:url(../assets/fonts/DelaGothicOne.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Reggae One";src:url(../assets/fonts/ReggaeOne.woff2) format("woff2");font-display:block}
+@font-face{font-family:"RocknRoll One";src:url(../assets/fonts/RocknRollOne.woff2) format("woff2");font-display:block}
+:root{--ink:#14070f;--red:#d8241c;--deep:#7d0c26;--yel:#ffd43a;--org:#f28a1c;--cream:#fff5dc;--blue:#1d3a92;--vh:1vh;--vw:1vw}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#050308;overflow:hidden;font-family:"RocknRoll One","Hiragino Sans",sans-serif;color:var(--cream);user-select:none;-webkit-user-select:none}
+#c{position:absolute;display:block}
+#stage{position:absolute;overflow:hidden;font-size:calc(var(--vh)*2.6);pointer-events:none}
+#stage>div{position:absolute;inset:0}
+.disp{font-family:"Dela Gothic One",sans-serif}
+/* ---- boot: test-card bars */
+#boot{background:#0a0610;z-index:90;transition:opacity .5s}
+#boot .bars{position:absolute;inset:0 0 34% 0;background:linear-gradient(90deg,#c9c3b4 0 14.28%,#c8b832 0 28.57%,#38a8a8 0 42.85%,#3c9c44 0 57.14%,#a83c94 0 71.42%,#b8382c 0 85.71%,#2c3c98 0);filter:saturate(.85)}
+#boot .bt{position:absolute;left:0;right:0;bottom:0;height:34%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--vh)*1.4);background:#0c0812}
+#boot .bt>b{font:900 calc(var(--vh)*7)/1 "Dela Gothic One",sans-serif;color:var(--cream);letter-spacing:.06em}
+#boot b.on{color:var(--yel);font-weight:400}
+#boot i{font-style:normal;color:#b9a9a0}
+#boot span{width:36%;height:calc(var(--vh)*1.1);background:#2c2030}
+#boot em{display:block;height:100%;width:0;background:var(--yel)}
+/* ---- subtitles */
+#sub{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 9% calc(var(--vh)*3.4);text-align:center;z-index:40}
+#sub .en{font-family:"RocknRoll One",sans-serif;font-size:calc(var(--vh)*4.1);line-height:1.18;color:#fff3b8;paint-order:stroke;-webkit-text-stroke:calc(var(--vh)*.95) var(--ink);text-wrap:balance}
+#sub .ja{font-size:calc(var(--vh)*2.3);margin-bottom:calc(var(--vh)*.4);color:#fff;paint-order:stroke;-webkit-text-stroke:calc(var(--vh)*.6) var(--ink)}
+#skip{z-index:41;font-size:calc(var(--vh)*2);color:#fff;opacity:.72;display:none;inset:calc(var(--vh)*2) calc(var(--vh)*2.6) auto auto!important;paint-order:stroke;-webkit-text-stroke:calc(var(--vh)*.5) var(--ink)}
+.kbd{display:inline-block;font-family:"Dela Gothic One",sans-serif;background:var(--cream);color:var(--ink);padding:.06em .5em .1em;margin:0 .22em;transform:skewX(-10deg);-webkit-text-stroke:0;box-shadow:.12em .12em 0 var(--ink)}
+#tip{z-index:35;display:flex;justify-content:center;align-items:flex-end;padding-bottom:calc(var(--vh)*4)}
+#tip.top{align-items:flex-start;padding-top:calc(var(--vh)*17)}
+#tip div{background:var(--ink);padding:.5em 1.3em .55em;transform:skewX(-10deg);border-left:.4em solid var(--red);font-size:calc(var(--vh)*2.7);animation:slide .25s cubic-bezier(.2,1.4,.5,1)}
+#tip div>*{transform:skewX(10deg)}#tip span{display:inline-block}
+@keyframes slide{from{translate:-8% 0;opacity:0}}
+/* ---- floating words */
+#pop{z-index:45}
+#pop .w{position:absolute;font-family:"Dela Gothic One",sans-serif;white-space:nowrap;translate:-50% -50%;paint-order:stroke;-webkit-text-stroke:calc(var(--vh)*1.5) var(--ink);line-height:1;will-change:transform}
+/* ---- timing ring */
+#prompt{z-index:44}
+#prompt svg{position:absolute;overflow:visible;translate:-50% -50%}
+#prompt .k{position:absolute;translate:-50% -50%;font-family:"Dela Gothic One",sans-serif;font-size:calc(var(--vh)*3.4);color:var(--ink);text-align:center;white-space:nowrap}
+#prompt .lab{position:absolute;translate:-50% 0;font-family:"Dela Gothic One",sans-serif;font-size:calc(var(--vh)*3.3);color:var(--yel);paint-order:stroke;-webkit-text-stroke:calc(var(--vh)*1.1) var(--ink);white-space:nowrap}
+.gauge{position:absolute;left:50%;top:76%;translate:-50% 0;width:58%;height:calc(var(--vh)*5);background:var(--ink);transform:skewX(-14deg);border:calc(var(--vh)*.55) solid var(--cream);box-shadow:0 0 0 calc(var(--vh)*.7) var(--ink)}
+.gauge .z{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(115deg,#ffe98a 0 .5em,var(--yel) .5em 1em)}
+.gauge .f{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--deep),var(--red) 60%,var(--org));width:0}
+.gauge .n{position:absolute;top:-28%;bottom:-28%;width:calc(var(--vh)*.9);background:#fff;box-shadow:0 0 0 calc(var(--vh)*.35) var(--ink)}
+.gauge .t{position:absolute;left:0;bottom:135%;font-family:"Dela Gothic One",sans-serif;font-size:calc(var(--vh)*3.4);color:var(--yel);paint-order:stroke;-webkit-text-stroke:calc(var(--vh)*1.1) var(--ink);transform:skewX(4deg);white-space:nowrap}
+/* ---- battle HUD */
+#hud{z-index:30}
+.bar{position:absolute;width:41%;filter:drop-shadow(calc(var(--vh)*.4) calc(var(--vh)*.5) 0 var(--ink))}
+.bar.me{left:2.4%;top:calc(var(--vh)*3)}
+.bar.foe{right:2.4%;top:calc(var(--vh)*3);text-align:right}
+.bar h3{font:400 calc(var(--vh)*3.5)/1 "Dela Gothic One",sans-serif;color:var(--cream);paint-order:stroke;-webkit-text-stroke:calc(var(--vh)*1.1) var(--ink);margin:0 .5em .28em}
+.bar h3 small{font:400 calc(var(--vh)*2)/1 "Reggae One",sans-serif;color:var(--yel);margin-left:.6em}
+.hp{height:calc(var(--vh)*3.6);background:var(--ink);transform:skewX(-20deg);padding:calc(var(--vh)*.5);position:relative}
+.hp i{display:block;height:100%;position:absolute;inset:calc(var(--vh)*.5);width:auto;transform-origin:0 50%}
+.foe .hp i{transform-origin:100% 50%}
+.hp .lag{background:#fff6cf;transition:transform .7s .25s cubic-bezier(.3,0,.2,1)}
+.hp .val{background:linear-gradient(180deg,#ffe35a 0 46%,#f0981c 46%);transition:transform .16s}
+.hp.low .val{background:linear-gradient(180deg,#ff8a6a 0 46%,#d8241c 46%);animation:bl .5s steps(2) infinite}
+.foe .val{background:linear-gradient(180deg,#ff8ad0 0 46%,#b01c74 46%)}
+@keyframes bl{50%{filter:brightness(1.5)}}
+.en{}
+.sub2{display:flex;align-items:center;gap:calc(var(--vh)*1.4);margin:calc(var(--vh)*.9) 0 0 calc(var(--vh)*-.8);font-family:"Dela Gothic One",sans-serif;font-size:calc(var(--vh)*2.1)}
+.sub2 b{font-weight:400;paint-order:stroke;-webkit-text-stroke:calc(var(--vh)*.8) var(--ink)}
+.enb{width:34%;height:calc(var(--vh)*1.9);background:var(--ink);transform:skewX(-20deg);padding:calc(var(--vh)*.4)}
+.enb i{display:block;height:100%;background:linear-gradient(180deg,#a8f0ff 0 46%,#2f9fd8 46%);transform-origin:0 50%;transition:transform .3s}
+.lamps{display:flex;gap:calc(var(--vh)*.55)}
+.lamps u{width:calc(var(--vh)*3.1);height:calc(var(--vh)*3.1);background:#3a2438;border:calc(var(--vh)*.45) solid var(--ink);border-radius:50%;text-decoration:none;font-size:calc(var(--vh)*1.5);display:grid;place-items:center;color:#7a5c70}
+.lamps u.on{background:radial-gradient(circle at 36% 30%,#fffbe0 0 20%,#ffc52e 34%,#f0701c 100%);color:var(--ink);box-shadow:0 0 calc(var(--vh)*1.4) #ffb52e}
+.lamps.full u.on{animation:bl .3s steps(2) infinite}
+/* ---- command menu: slashed cards */
+#cmd{z-index:36}
+#cmd .list{position:absolute;left:3.2%;bottom:calc(var(--vh)*6);display:flex;flex-direction:column;gap:calc(var(--vh)*.9);width:max(min(46%,calc(var(--vh)*66)),min(94%,calc(var(--vh)*58)))}
+.cmd{pointer-events:auto;cursor:pointer;border:0;text-align:left;color:var(--cream);position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:calc(var(--vh)*1.5);background:var(--ink);padding:calc(var(--vh)*1) calc(var(--vh)*2.6) calc(var(--vh)*1.1) calc(var(--vh)*1.6);clip-path:polygon(0 0,100% 0,calc(100% - var(--vh)*3) 100%,calc(var(--vh)*1.2) 100%);transition:transform .12s,background .1s;animation:deal .28s backwards cubic-bezier(.2,1.3,.4,1);font:inherit}
+@keyframes deal{from{transform:translateX(-120%) rotate(-6deg)}}
+.cmd .no{font:400 calc(var(--vh)*3)/1 "Dela Gothic One",sans-serif;color:var(--red);width:1.2em;text-align:center}
+.cmd .nm,.cmd .co,.bar h3{white-space:nowrap}
+.cmd .nm{font:400 calc(var(--vh)*3)/1.05 "Dela Gothic One",sans-serif;display:block}
+.cmd .jp{font:400 calc(var(--vh)*1.75)/1.2 "Reggae One",sans-serif;opacity:.8;display:block}
+.cmd .co{font:400 calc(var(--vh)*2.1)/1 "Dela Gothic One",sans-serif;color:#8fdcff;padding-right:calc(var(--vh)*1.4)}
+.cmd.sel{background:var(--red);transform:translateX(calc(var(--vh)*4.5)) scale(1.06)}
+.cmd.sel .no{color:var(--yel)}.cmd.sel .co{color:#fff}
+.cmd.off{opacity:.5}
+.cmd.fin{background:linear-gradient(100deg,var(--yel),var(--org));color:var(--ink)}.cmd.fin .no{color:var(--deep)}.cmd.fin .co{color:var(--deep)}
+.cmd.fin.sel{background:linear-gradient(100deg,#fff6b0,var(--yel) 40%,#ff7a1c)}
+#cmd .desc{position:absolute;right:2.6%;bottom:calc(var(--vh)*6);width:36%;background:var(--ink);padding:calc(var(--vh)*1.7) calc(var(--vh)*3);clip-path:polygon(calc(var(--vh)*3) 0,100% 0,100% 100%,0 100%);line-height:1.35;font-size:calc(var(--vh)*2.45)}
+#cmd .desc b{color:var(--yel);font-weight:400}
+#cmd .turn{position:absolute;left:3%;bottom:calc(100% - var(--vh)*24);font:400 calc(var(--vh)*4)/1 "Dela Gothic One",sans-serif}
+/* ---- panels: title, results */
+#panel{z-index:60}
+#panel .start{position:absolute;left:0;right:0;bottom:calc(var(--vh)*10.5);text-align:center;font:400 calc(var(--vh)*4.6)/1 "Dela Gothic One",sans-serif;color:#fff;paint-order:stroke;-webkit-text-stroke:calc(var(--vh)*1.3) var(--ink);animation:bk 1.1s steps(2,jump-none) infinite}
+#panel .start.tl{left:4%;right:auto;width:44%;bottom:calc(var(--vh)*34)}
+@keyframes bk{0%{opacity:1}100%{opacity:.15}}
+#panel .keys{position:absolute;left:0;right:0;bottom:calc(var(--vh)*4.2);text-align:center;font-size:calc(var(--vh)*2.15);color:var(--cream);paint-order:stroke;-webkit-text-stroke:calc(var(--vh)*.55) var(--ink)}
+#panel .keys .kbd{-webkit-text-stroke:0}
+#panel .res{position:absolute;right:4%;top:8%;width:min(47%,calc(var(--vh)*76));background:var(--ink);clip-path:polygon(calc(var(--vh)*5) 0,100% 0,calc(100% - var(--vh)*5) 100%,0 100%);padding:calc(var(--vh)*3.6) calc(var(--vh)*8);animation:slide .4s cubic-bezier(.2,1.3,.5,1)}
+#panel .res h2{font:400 calc(var(--vh)*4.6)/1.1 "Dela Gothic One",sans-serif;color:var(--yel);margin-bottom:.5em}
+#panel .res dl{display:grid;grid-template-columns:1fr auto;row-gap:calc(var(--vh)*1);font-size:calc(var(--vh)*2.6)}
+#panel .res dd{font-family:"Dela Gothic One",sans-serif;text-align:right}
+#panel .res .rank{display:flex;align-items:center;justify-content:space-between;margin-top:calc(var(--vh)*2);border-top:calc(var(--vh)*.4) solid var(--red);padding-top:calc(var(--vh)*1.6);font:400 calc(var(--vh)*2.8)/1 "Dela Gothic One",sans-serif}
+#panel .res .rank b{font-size:calc(var(--vh)*11);color:var(--red);font-weight:400;paint-order:stroke;-webkit-text-stroke:calc(var(--vh)*1) var(--yel)}
+#panel .cred{position:absolute;left:0;right:0;bottom:calc(var(--vh)*1.4);text-align:center;font-size:calc(var(--vh)*1.75);opacity:.85;paint-order:stroke;-webkit-text-stroke:calc(var(--vh)*.5) var(--ink)}
+@media (prefers-reduced-motion:reduce){.cmd,#tip div{animation:none}}
+@media (max-aspect-ratio:1/1){#cmd .desc{bottom:auto;top:calc(var(--vh)*17);width:52%}}

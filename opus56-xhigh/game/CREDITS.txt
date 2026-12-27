@@ -1,0 +1,15 @@
+VYBER 5 - credits for third-party material used in this build
+
+Voices      VOICEVOX:青山龍星 / VOICEVOX:雀松朱司 / VOICEVOX:麒ヶ島宗麟 / VOICEVOX:九州そら
+            Synthesised speech (https://voicevox.hiroshiba.jp). The credit above must stay
+            visible wherever the game is shown; each voice also has its own terms of use.
+Music       Original score written for this game, rendered with the GeneralUser GS
+            soundfont by S. Christian Collins.
+Engine      three.js (MIT licence, see js/lib/THREE-LICENSE.txt)
+Lettering   Dela Gothic One  - Copyright 2020 The Dela Gothic Project Authors
+            Reggae One       - Copyright 2020 The Reggae Project Authors
+            RocknRoll One    - Copyright 2020 The RocknRoll Project Authors
+            All three: SIL Open Font License 1.1 (https://scripts.sil.org/OFL),
+            shipped as subsets containing only the characters the game uses.
+
+3D models, character art, shaders, effects and sound effects were made for this game.

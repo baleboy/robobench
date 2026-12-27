@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;background:#222}canvas{position:absolute}</style><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"../game/js/lib/three.module.js"}}</script>
+<script type=module>
+import * as THREE from 'three'; import {Pipeline} from '../game/js/engine/pipeline.js'; import * as M from '../game/js/engine/materials.js'; import * as MD from '../game/js/engine/models.js'; import {T} from '../game/js/engine/core.js'; import {Rig} from '../game/js/engine/rig.js'; import {Director} from '../game/js/engine/director.js'; import {FXKit} from '../game/js/engine/fxkit.js'; import * as C from '../game/js/world/city.js';
+Object.assign(window,{THREE,M,MD,T,Rig,C}); const p=window.p=new Pipeline(document.getElementById('c')); const scene=window.scene=p.scene=new THREE.Scene(); const fxs=window.fxs=p.fxScene=new THREE.Scene(); const d=window.d=new Director(p); scene.add(d.streak); window.kit=new FXKit(scene,fxs,d);
+C.setSunset(); window.city=C.buildCity(scene,fxs); p.shadow.on=true; p.shadow.size=42; p.shadow.focus.set(0,8,0);
+const A='../game/assets/models/'; const v=await MD.buildModel(A+'vyber.glb',MD.PAINT), z=await MD.buildModel(A+'zangiros.glb',MD.ZPAINT), j=await MD.buildModel(A+'jet.glb',MD.PAINT); scene.add(v.root,z.root);
+for(const n of ['sword','cutter','palmL','palmR','wingL','wingR']) v.nodes[n].visible=false; v.nodes.dock.add(j.root); j.root.scale.setScalar(.92); for(const [n,s] of [['jwingL',1],['jwingR',-1]]){j.nodes[n].rotation.order='ZXY'; j.nodes[n].rotation.set(Math.PI/2,0,s*.42);}
+window.V=new Rig(v); window.Z=new Rig(z,{foot:{L:[3.4,-1],R:[-3.4,-1]},fps:10}); V.pos.set(-15,0,0); V.yaw=Math.PI/2; Z.pos.set(15,0,0); Z.yaw=-Math.PI/2;
+window.adv=(s,dt=1/30)=>{ for(let t=0;t<s;t+=dt){ T.tick(dt); V.update(dt);Z.update(dt);kit.update(dt);} d.update(dt); city.update(d.cam); };
+window.draw=()=>{p.setSize();p.render(T.now);}; window.ready=true;
+</script>

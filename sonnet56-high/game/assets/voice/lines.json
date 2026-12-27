@@ -1,0 +1,278 @@
+{
+ "n_intro": {
+  "who": "narrator",
+  "jp": "せいれき、いちきゅうはちエックス年。銀河の彼方より、ガルドレル帝国の侵略が始まった！",
+  "en": "198X. From beyond the galaxy, the Galdrel Empire has begun its invasion!",
+  "dur": 6.79
+ },
+ "n_episode": {
+  "who": "narrator",
+  "jp": "第7話。「空から来た鋼の魔獣」",
+  "en": "Episode 7: \"The Steel Demon from the Sky\"",
+  "dur": 2.67
+ },
+ "z_go": {
+  "who": "zagrus",
+  "jp": "ゆけい、ドルガー！　地球人の街を、灰にしてしまえ！",
+  "en": "Go, Dolgar! Burn the Earthlings' city to ashes!",
+  "dur": 4.45
+ },
+ "m_attack": {
+  "who": "mikage",
+  "jp": "レン！　ガルドレルの魔獣じゃ！　街が襲われておる！",
+  "en": "Ren! A Galdrel demon-beast! The city is under attack!",
+  "dur": 3.01
+ },
+ "r_leaveit": {
+  "who": "ren",
+  "jp": "わかりました、博士！　オレに任せてください！",
+  "en": "Got it, Professor! Leave it to me!",
+  "dur": 2.93
+ },
+ "m_sortie": {
+  "who": "mikage",
+  "jp": "頼んだぞ。バイバー5、出撃じゃ！",
+  "en": "I'm counting on you. Vyber 5, sortie!",
+  "dur": 2.31
+ },
+ "r_tou": {
+  "who": "ren",
+  "jp": "とうっ！",
+  "en": "Tou!",
+  "dur": 0.41
+ },
+ "m_chute": {
+  "who": "mikage",
+  "jp": "シューターを降りながら、闘志を高めるんじゃ！",
+  "en": "Build up your fighting spirit on the way down!",
+  "dur": 2.4
+ },
+ "r_change": {
+  "who": "ren",
+  "jp": "チェーンジ！",
+  "en": "CHANGE!",
+  "dur": 0.58
+ },
+ "r_ignite": {
+  "who": "ren",
+  "jp": "エンジン、点火！",
+  "en": "Engines, ignite!",
+  "dur": 1.49
+ },
+ "m_gate": {
+  "who": "mikage",
+  "jp": "発進ゲート、オープン！",
+  "en": "Launch gate, open!",
+  "dur": 1.63
+ },
+ "r_hawk": {
+  "who": "ren",
+  "jp": "バイバーホーク、はっしーーんッ！",
+  "en": "VYBER HAWK, LAUNCH!",
+  "dur": 1.94
+ },
+ "m_ufo": {
+  "who": "mikage",
+  "jp": "気をつけろ！　敵の円盤じゃ！",
+  "en": "Watch out! Enemy saucers!",
+  "dur": 1.78
+ },
+ "m_rise": {
+  "who": "mikage",
+  "jp": "よし、バイバー5を浮上させるぞ！",
+  "en": "Good. Raising Vyber 5 now!",
+  "dur": 2.06
+ },
+ "r_in": {
+  "who": "ren",
+  "jp": "バイバー、インッ！！",
+  "en": "VYBER IN!",
+  "dur": 1.41
+ },
+ "r_hero": {
+  "who": "ren",
+  "jp": "鋼の勇者！　バイバー、ファイーーブ！",
+  "en": "Hero of steel... VYBER FIVE!",
+  "dur": 2.89
+ },
+ "z_appear": {
+  "who": "zagrus",
+  "jp": "出おったな、バイバー5！　ドルガー、叩き潰せ！",
+  "en": "So you appear, Vyber 5! Dolgar, crush them!",
+  "dur": 3.94
+ },
+ "r_nolet": {
+  "who": "ren",
+  "jp": "お前たちの好きには、させないぞ！",
+  "en": "I won't let you have your way!",
+  "dur": 2.02
+ },
+ "r_knuckle": {
+  "who": "ren",
+  "jp": "バイバー、ナックルーッ！",
+  "en": "VYBER KNUCKLE!",
+  "dur": 1.49
+ },
+ "r_thunder": {
+  "who": "ren",
+  "jp": "バイバー、サンダーーッ！",
+  "en": "VYBER THUNDER!",
+  "dur": 1.58
+ },
+ "r_blaze": {
+  "who": "ren",
+  "jp": "ブイ、ブレイーーズッ！",
+  "en": "V BLAZE!",
+  "dur": 1.56
+ },
+ "r_boomer": {
+  "who": "ren",
+  "jp": "バイバー、ブーメランッ！",
+  "en": "VYBER BOOMERANG!",
+  "dur": 1.56
+ },
+ "r_sword": {
+  "who": "ren",
+  "jp": "バイバー、ソーーード！",
+  "en": "VYBER SWORD!",
+  "dur": 1.46
+ },
+ "r_final": {
+  "who": "ren",
+  "jp": "必殺！　ごせん、ざーーんッ！！",
+  "en": "FINAL BLOW: FIVE-FLASH SLASH!",
+  "dur": 2.56
+ },
+ "r_guard": {
+  "who": "ren",
+  "jp": "なんのっ！",
+  "en": "Not so fast!",
+  "dur": 0.49
+ },
+ "r_dodge": {
+  "who": "ren",
+  "jp": "あたるもんか！",
+  "en": "You'll never hit me!",
+  "dur": 0.79
+ },
+ "r_counter": {
+  "who": "ren",
+  "jp": "そこだーーっ！",
+  "en": "THERE!",
+  "dur": 0.76
+ },
+ "r_hit": {
+  "who": "ren",
+  "jp": "うわあああっ！",
+  "en": "UWAAAH!",
+  "dur": 0.63
+ },
+ "r_hit2": {
+  "who": "ren",
+  "jp": "ぐああっ！",
+  "en": "GAAH!",
+  "dur": 0.52
+ },
+ "r_charge": {
+  "who": "ren",
+  "jp": "はああああああッ！",
+  "en": "HAAAAH!",
+  "dur": 0.85
+ },
+ "r_take": {
+  "who": "ren",
+  "jp": "くらえーーッ！",
+  "en": "Take this!",
+  "dur": 0.65
+ },
+ "r_notyet": {
+  "who": "ren",
+  "jp": "まだだ！　まだ終わっちゃいないぞ！",
+  "en": "Not yet! It isn't over!",
+  "dur": 2.02
+ },
+ "m_analyze": {
+  "who": "mikage",
+  "jp": "分析完了じゃ！　ヤツの弱点は腹の口！　熱に弱いぞ！",
+  "en": "Analysis complete! Its weak point is that mouth on its belly. It can't take heat!",
+  "dur": 3.68
+ },
+ "z_hell": {
+  "who": "zagrus",
+  "jp": "ええい、こしゃくな！　ドルガー、地獄の炎を使え！",
+  "en": "Insolent whelp! Dolgar, use the Hellfire!",
+  "dur": 4.29
+ },
+ "m_hell": {
+  "who": "mikage",
+  "jp": "いかん、腹にエネルギーが集まっておる！　サンダーで止めるんじゃ！",
+  "en": "Its belly is charging! Stop it with Vyber Thunder!",
+  "dur": 3.55
+ },
+ "m_nice": {
+  "who": "mikage",
+  "jp": "うまいぞ、レン！",
+  "en": "Well done, Ren!",
+  "dur": 1.13
+ },
+ "m_careful": {
+  "who": "mikage",
+  "jp": "油断するな、レン！",
+  "en": "Stay sharp, Ren!",
+  "dur": 1.31
+ },
+ "r_protect": {
+  "who": "ren",
+  "jp": "負けるもんか。この街を、みんなを、守るんだ！",
+  "en": "I won't lose. I'll protect this city, and everyone in it!",
+  "dur": 3.58
+ },
+ "m_now": {
+  "who": "mikage",
+  "jp": "今じゃ、レン！　バイバーソードを使え！",
+  "en": "Now, Ren! Use the Vyber Sword!",
+  "dur": 2.45
+ },
+ "r_won": {
+  "who": "ren",
+  "jp": "やりましたよ、博士！",
+  "en": "We did it, Professor!",
+  "dur": 1.63
+ },
+ "m_splendid": {
+  "who": "mikage",
+  "jp": "うむ、見事じゃった。だが、戦いはまだ始まったばかりじゃ。",
+  "en": "Splendid. But this war has only just begun.",
+  "dur": 3.83
+ },
+ "z_curse": {
+  "who": "zagrus",
+  "jp": "おのれ、バイバー5……。この借りは、必ず返すぞ！",
+  "en": "Curse you, Vyber 5... I will repay this!",
+  "dur": 4.07
+ },
+ "n_next1": {
+  "who": "narrator",
+  "jp": "次回、バイバー5。「海底に潜む、黒い影」",
+  "en": "Next time on Vyber 5: \"The Black Shadow Beneath the Sea\"",
+  "dur": 4.06
+ },
+ "n_next2": {
+  "who": "narrator",
+  "jp": "君も、バイバー・インだ！",
+  "en": "You too... VYBER IN!",
+  "dur": 2.53
+ },
+ "n_title": {
+  "who": "ren",
+  "jp": "バイバー、ファイーーーブ！",
+  "en": "VYBER FIVE!",
+  "dur": 1.57
+ },
+ "n_eye": {
+  "who": "narrator",
+  "jp": "バイバー、ファイブ！",
+  "en": "Vyber Five!",
+  "dur": 1.63
+ }
+}
