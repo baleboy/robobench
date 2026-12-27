@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VYBER 5 — Episode 07: Burn, Tokyo Bay!</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23120822'/%3E%3Cpath d='M8 14 L20 14 L32 40 L44 14 L56 14 L32 56 Z' fill='%23ffd01a' stroke='%23e81e25' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Dela+Gothic+One&family=Noto+Sans+JP:wght@700;900&family=Russo+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D Cel-Shaded WebGL Viewport -->
+  <div id="webgl-container"></div>
+
+  <!-- 2D Sakuga Cel Animator Overlay (Animated Pilot Shout Cut-Ins, Giant Weapon Typography, Speedlines) -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Subtle 1978 TV Broadcast Scanline & Corner Frame Overlay -->
+  <div id="crt-frame" aria-hidden="true"></div>
+
+  <!-- Master Interactive UI Layer -->
+  <div id="ui-layer">
+    <!-- Top Utility Controls -->
+    <div id="top-bar">
+      <div class="broadcast-tag">CH-05 // 1978 SUPER ROBOT BROADCAST</div>
+      <button id="btn-mute" class="util-btn" title="Toggle Audio">SOUND: ON</button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- ACT 0A: 1978 ANIME TITLE & EPISODE CARD                             -->
+    <!-- =================================================================== -->
+    <section id="title-screen" class="screen-panel active">
+      <div class="title-hero-box">
+        <div class="jp-super-tag">超電磁魔神 ヴァイバー５</div>
+        <h1 class="main-logo" data-text="VYBER 5">VYBER 5</h1>
+        <div class="logo-sub">SUPER-ELECTROMAGNETIC GUARDIAN</div>
+
+        <div class="episode-card">
+          <div class="ep-badge">EPISODE 07</div>
+          <div class="ep-jp">「燃えろ東京湾！暗黒獣ゴルゴス対ヴァイバー５！」</div>
+          <div class="ep-en">“BURN, TOKYO BAY! DREAD-BEAST GORGOS VS. VYBER 5!”</div>
+        </div>
+
+        <button id="btn-start-episode" class="p5-cta-btn">
+          <span class="cta-jp">出撃開始</span>
+          <span class="cta-en">SCRAMBLE — START EPISODE</span>
+        </button>
+
+        <div class="controls-hint">
+          CONTROLS: <b>WASD / ARROWS / MOUSE</b> STEER &nbsp;•&nbsp; <b>SPACE / CLICK</b> BOOST, FIRE &amp; COUNTER &nbsp;•&nbsp; <b>1–4 / CLICK</b> JRPG COMMANDS
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACT 0B: RED ALERT TACTICAL BRIEFING & LAUNCH PROTOCOL CHOICE        -->
+    <!-- =================================================================== -->
+    <section id="briefing-screen" class="screen-panel">
+      <div class="red-alert-strip">
+        <span>⚠ EMERGENCY SCRAMBLE // VEGA-DRAKON SAUCER-BEAST IN TOKYO BAY SECTOR 4 ⚠</span>
+      </div>
+
+      <div class="briefing-modal">
+        <div class="briefing-header">
+          <canvas id="briefing-portrait" width="128" height="128"></canvas>
+          <div class="briefing-dialog">
+            <div id="briefing-speaker" class="speaker-tag">PROF. GENZO TACHIBANA // PHOTON FORTRESS</div>
+            <p id="briefing-text">
+              “Kenji! Vega-Drakon’s Dread-Beast Gorgos-VII has breached Tokyo Bay! Select Vyber 5’s Photon Reactor combat protocol and dive into the Emergency Chute immediately!”
+            </p>
+          </div>
+        </div>
+
+        <div class="protocol-label">SELECT LAUNCH COMBAT PROTOCOL (GRANTS PERMANENT BATTLE ADVANTAGE):</div>
+        <div class="protocol-grid">
+          <button class="protocol-card" data-protocol="attack">
+            <div class="proto-key">[1] OVERDRIVE</div>
+            <div class="proto-title">PHOTON REACTOR OVERDRIVE</div>
+            <div class="proto-desc">+20% Weapon Attack Power &amp; +25 Starting V-Energy. Crush Gorgos with overwhelming firepower!</div>
+          </button>
+          <button class="protocol-card" data-protocol="armor">
+            <div class="proto-key">[2] SUPER-ALLOY Z</div>
+            <div class="proto-title">FORTIFIED ALLOY PLATING</div>
+            <div class="proto-desc">+22% Armor Defense, Auto-Repair +160 HP every turn &amp; starts with Iron Wall active!</div>
+          </button>
+          <button class="protocol-card" data-protocol="radar">
+            <div class="proto-key">[3] TARGET SYNC</div>
+            <div class="proto-title">WEAK-POINT RADAR LOCK</div>
+            <div class="proto-desc">Pre-Scans Gorgos’s weak points immediately &amp; boosts Weakness Shatter damage by +25%!</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACT 1: PLAYABLE 3-STAGE LAUNCH SEQUENCE HUD                         -->
+    <!-- =================================================================== -->
+    <section id="launch-hud" class="hud-overlay hidden">
+      <div class="launch-top-row">
+        <div class="launch-stage-box">
+          <div id="launch-stage-title" class="stage-title">STAGE 1 // EMERGENCY TRANSFER CHUTE</div>
+          <div id="launch-objective" class="stage-obj">STEER [A/D or MOUSE] • HOP [SPACE / CLICK]</div>
+          <div class="progress-track">
+            <div id="launch-progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="sync-gauge-box">
+          <div class="sync-label">PILOT SYNC RATE</div>
+          <div id="launch-sync-val" class="sync-val">82%</div>
+          <div class="sync-sub">COMBAT EN BONUS</div>
+        </div>
+      </div>
+
+      <!-- Stage 3 Crown Docking Holographic Target Reticle -->
+      <div id="dock-reticle-wrap" class="hidden">
+        <div class="dock-outer-ring">
+          <div class="dock-crosshair-h"></div>
+          <div class="dock-crosshair-v"></div>
+          <div class="dock-crown-label">CROWN DOCK SLOT</div>
+          <div id="dock-pip" class="dock-jet-pip"></div>
+        </div>
+      </div>
+
+      <!-- Clickable / Spacebar Action Prompt -->
+      <button id="launch-prompt-btn" class="action-prompt-banner hidden"></button>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACT 2: PERSONA-5-STYLE GIANT ROBOT JRPG COMBAT HUD                  -->
+    <!-- =================================================================== -->
+    <section id="combat-hud" class="hud-overlay hidden">
+      <!-- Top-Right Saucer-Beast Boss Status Bar -->
+      <div class="boss-status-panel">
+        <div class="boss-header-row">
+          <div>
+            <div class="boss-jp">円盤暗黒獣 ゴルゴスVII</div>
+            <div class="boss-name">DREAD-BEAST GORGOS-VII</div>
+          </div>
+          <div id="boss-weak-badge" class="weak-badge">WEAK: ???</div>
+        </div>
+        <div class="boss-hp-track">
+          <div id="boss-hp-fill" class="boss-hp-fill"></div>
+        </div>
+        <div class="boss-meta-row">
+          <span id="boss-phase-tag">PHASE I // SAUCER BUZZSAW GUARD</span>
+          <span id="boss-hp-text">5600 / 5600 HP</span>
+        </div>
+      </div>
+
+      <!-- Left-Center Slanted Persona-5 Mecha Command Menu -->
+      <div id="p5-menu-wrap" class="p5-menu-wrap">
+        <div class="turn-banner">
+          <span class="turn-jp">ヴァイバー５ 行動選択</span>
+          <span class="turn-en">COMMAND // VYBER 5</span>
+        </div>
+
+        <!-- Main 4 Slanted Blades -->
+        <div id="p5-main-commands" class="p5-blade-list">
+          <button class="p5-blade blade-red" data-cmd="OPEN_WEAPONS">
+            <span class="blade-key">1</span>
+            <span class="blade-main">WEAPONS</span>
+            <span class="blade-jp">武装攻撃</span>
+          </button>
+          <button class="p5-blade blade-blue" data-cmd="OPEN_SPIRIT">
+            <span class="blade-key">2</span>
+            <span class="blade-main">SPIRIT &amp; SCAN</span>
+            <span class="blade-jp">精神・分析</span>
+          </button>
+          <button class="p5-blade blade-gold" data-cmd="GUARD">
+            <span class="blade-key">3</span>
+            <span class="blade-main">V-GUARD &amp; CHARGE</span>
+            <span class="blade-jp">防御・充填 (+42 EN)</span>
+          </button>
+          <button id="btn-finisher-cmd" class="p5-blade blade-finisher locked" data-cmd="FINISHER">
+            <span class="blade-key">4</span>
+            <span class="blade-main">CHŌDENJI BLADE</span>
+            <span id="finisher-sub-tag" class="blade-jp">超電磁必殺 (CHARGE 100%)</span>
+          </button>
+        </div>
+
+        <!-- Submenu Drawer (Weapons OR Spirit Commands) -->
+        <div id="p5-sub-commands" class="p5-sub-drawer hidden">
+          <div class="sub-header">
+            <span id="sub-title">SELECT SUPER WEAPON</span>
+            <button id="btn-sub-back" class="back-pill">[ESC] BACK</button>
+          </div>
+          <div id="sub-items-list" class="sub-items-list"></div>
+        </div>
+      </div>
+
+      <!-- Bottom-Right Vyber 5 Cockpit Gauges -->
+      <div class="vyber-status-panel">
+        <div class="vyber-pilot-row">
+          <span class="vyber-title">VYBER 5 // KENJI KABUTO</span>
+          <div id="vyber-buffs" class="buff-row"></div>
+        </div>
+
+        <div class="gauge-row">
+          <div class="gauge-head"><span>HP (SUPER-ALLOY Z)</span><span id="vyber-hp-text">4800 / 4800</span></div>
+          <div class="gauge-track"><div id="vyber-hp-fill" class="gauge-fill hp-fill"></div></div>
+        </div>
+
+        <div class="gauge-row">
+          <div class="gauge-head"><span>V-ENERGY (PHOTON)</span><span id="vyber-en-text">85 / 120 EN</span></div>
+          <div class="gauge-track"><div id="vyber-en-fill" class="gauge-fill en-fill"></div></div>
+        </div>
+
+        <div class="gauge-row">
+          <div class="gauge-head"><span>CHŌDENJI FINISHER</span><span id="vyber-ult-text">25%</span></div>
+          <div class="gauge-track ult-track"><div id="vyber-ult-fill" class="gauge-fill ult-fill"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Enemy Attack Counter / Evade QTE Banner -->
+    <button id="counter-qte-btn" class="counter-qte-box hidden">
+      <div class="qte-header">⚠ INCOMING ENEMY ATTACK — RESPOND NOW!! ⚠</div>
+      <div id="qte-label" class="qte-main">[ PRESS SPACE / CLICK ] GAUNTLET COUNTER-PARRY!!</div>
+      <div class="qte-bar-track"><div id="qte-bar-fill" class="qte-bar-fill"></div></div>
+    </button>
+
+    <!-- Animated 1978 Radio Comms Transmission Box -->
+    <div id="comms-box" class="comms-box hidden">
+      <canvas id="comms-canvas" width="110" height="110"></canvas>
+      <div class="comms-body">
+        <div id="comms-speaker" class="comms-speaker">PROF. TACHIBANA</div>
+        <div id="comms-text" class="comms-text"></div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- EPISODE 07 VICTORY & 1978 "TO BE CONTINUED" END CARD                -->
+    <!-- =================================================================== -->
+    <section id="victory-screen" class="screen-panel">
+      <div class="victory-card">
+        <div class="ep-clear-tag">EPISODE 07 COMPLETE // 作戦完了</div>
+        <h2 class="victory-headline">TOKYO BAY SAVED!</h2>
+        <div class="victory-sub">DREAD-BEAST GORGOS-VII OBLITERATED BY CHŌDENJI THUNDER BLADE!</div>
+
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <span class="st-label">LAUNCH SYNC RATE</span>
+            <span id="vic-sync" class="st-val">96%</span>
+          </div>
+          <div class="stat-tile">
+            <span class="st-label">DEFENSIVE COUNTERS</span>
+            <span id="vic-counters" class="st-val">3</span>
+          </div>
+          <div class="stat-tile">
+            <span class="st-label">TOTAL DAMAGE</span>
+            <span id="vic-dmg" class="st-val">15,420</span>
+          </div>
+          <div class="stat-tile rank-tile">
+            <span class="st-label">PILOT RANK</span>
+            <span id="vic-rank" class="st-val rank-s">S</span>
+          </div>
+        </div>
+
+        <div class="next-ep-preview">
+          <div class="next-tag">次回予告 // NEXT EPISODE PREVIEW</div>
+          <p>“Empress Zarkon dispatches Twin Magma-Beast Barugon toward the Mt. Fuji Photon Fortress! Next time on <b>VYBER 5</b> — <i>Episode 08: Stand Tall Beneath Mt. Fuji!</i> Don’t miss it!”</p>
+          <div class="tsuzuku">つづく // TO BE CONTINUED</div>
+        </div>
+
+        <button id="btn-replay" class="p5-cta-btn">
+          <span class="cta-jp">再出撃</span>
+          <span class="cta-en">PLAY EPISODE 07 AGAIN</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

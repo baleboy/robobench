@@ -1,0 +1,10 @@
+Fonts bundled with this game (all from Google Fonts, unmodified):
+
+  Anton                 (Anton-Regular.ttf)
+  Dela Gothic One       (DelaGothicOne-Regular.ttf)
+  M PLUS Rounded 1c     (MPLUSRounded1c-ExtraBold.ttf)
+
+Each is copyright its respective project authors and distributed under the
+SIL Open Font License, Version 1.1 — https://openfontlicense.org
+
+The 3D engine in ../lib is three.js (MIT License, see ../lib/three-LICENSE.txt).

@@ -1,0 +1,8 @@
+VYBER 5 - run "python3 -m http.server" in this folder, open http://localhost:8000 in Chrome.
+Controls: arrows / WASD, SPACE or ENTER to act, P to pause.
+
+three.js (MIT, see lib/THREE-LICENSE.txt)
+Fonts from Google Fonts, SIL Open Font License 1.1: Dela Gothic One, Reggae One, RocknRoll One, Bangers
+Music rendered with the GeneralUser GS soundfont by S. Christian Collins
+Voices synthesised with Kokoro TTS (Apache 2.0) and processed
+All models, characters, animation, music composition and effects made for this game.
