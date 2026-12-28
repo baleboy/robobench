@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robobench: nine giant robot games</title>
+<meta name="description" content="Nine AI model runs built the same giant robot game from one prompt. Play them all in your browser.">
+<meta property="og:title" content="Robobench: nine giant robot games">
+<meta property="og:description" content="Nine AI model runs, one prompt. Play every version in your browser.">
+<meta property="og:image" content="https://baleboy.github.io/robobench/site/opus56-xhigh.webp">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Dela;src:url(site/dela.woff) format("woff");font-display:swap}
+:root{color-scheme:light;--red:#d3201f;--ink:#17142b;--blue:#1c3fa8;--yel:#ffd21f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 system-ui,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.score{font-family:Dela,Impact,"Arial Black",sans-serif;font-weight:400;line-height:1.08;margin:0}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.band{padding:clamp(32px,4.5vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+header{background:var(--red);color:#fff;overflow:hidden}
+header .band{padding-bottom:28px}
+h1{font-size:clamp(34px,5.4vw,64px)}
+header p{max-width:62ch;margin:16px 0 0;font-size:18px}
+.faces{display:flex;gap:10px;height:clamp(190px,30vw,420px);margin:0 -5vw;background:var(--ink);padding:10px 0}
+.faces a{flex:1;overflow:hidden;transform:skewX(-10deg);display:block}
+.faces a:focus-visible{outline-color:var(--yel);outline-offset:-6px}
+.faces img{width:100%;height:100%;object-fit:cover;transform:skewX(10deg) scale(1.35);display:block}
+.note{background:var(--yel)}
+.note .band{padding-block:20px}
+.note p{margin:0;max-width:95ch}
+h2{font-size:clamp(26px,3vw,38px);margin-bottom:10px}
+.lead{max-width:70ch;margin:0 0 28px}
+.grid{display:grid;gap:36px 28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));list-style:none;margin:0;padding:0}
+.grid li{display:flex;flex-direction:column}
+.grid img{width:100%;height:auto;aspect-ratio:16/9;display:block;background:var(--ink)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px}
+h3{font-size:22px}
+.score{font-size:30px;color:var(--red)}
+.grid p{margin:6px 0 0}
+.meta{color:#4a4662;font-size:15px}
+.play{margin-top:auto;padding-top:14px}
+.play a{display:flex;align-items:center;justify-content:center;min-height:48px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}
+.play a:hover{background:var(--red)}
+.dark{background:var(--ink);color:#fff}
+.dark .cols{display:grid;gap:32px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.dark p,.dark li{max-width:68ch}
+.dark ul{padding-left:20px;margin:12px 0}
+.dark li{margin-bottom:10px;overflow-wrap:anywhere}
+@media(max-width:600px){.faces a:nth-child(n+4){display:none}}
+</style>
+</head>
+<body>
+<header><div class="band"><div class="in">
+<h1>One prompt, nine giant robots</h1>
+<p>Nine AI model runs were each asked to build the same game: Vyber 5, a robot battle in the style of late 70s Japanese anime. Launch the jet, dock with the robot, beat the monster. Every version is playable here.</p>
+</div></div>
+<div class="faces" id="faces"></div>
+</header>
+
+<div class="note"><div class="band"><div class="in">
+<p><strong>Before you play:</strong> the games contain flashing lights and fast motion, and have sound. Use a computer with a keyboard and Chrome. They haven’t been tested on phones. A run takes roughly 2 to 6 minutes, and each game shows its controls as you go.</p>
+</div></div></div>
+
+<main class="band"><div class="in">
+<h2>Pick a robot</h2>
+<p class="lead">Ordered by overall score out of 10. The scores are one subjective judgement, made by Opus 5.6, which also built three of the games, so treat the ranking with caution.</p>
+<ol class="grid" id="games"></ol>
+</div></main>
+
+<footer class="dark"><div class="band"><div class="in cols">
+<section>
+<h2>About the test</h2>
+<p>Each model worked alone from the same prompt, with one run per entry and no questions allowed. Costs are estimates reported by each tool. The two Gemini costs are disputed and probably too low. Times aren’t measured the same way for every model.</p>
+<ul>
+<li><a href="https://github.com/baleboy/robobench#readme">Full results and method</a></li>
+<li><a href="https://github.com/baleboy/robobench/blob/main/PROMPT.md">The prompt</a></li>
+<li><a href="https://github.com/baleboy/robobench">Source code of every game</a></li>
+</ul>
+</section>
+<section>
+<h2>Voice and music credits</h2>
+<ul>
+<li><strong>Opus 5.6 high:</strong> <span lang="ja">VOICEVOX:青山龍星, VOICEVOX:剣崎雌雄, VOICEVOX:ちび式じい, VOICEVOX:麒ヶ島宗麟, VOICEVOX:中部つるぎ, VOICEVOX:白上虎太郎</span></li>
+<li><strong>Opus 5.6 xhigh:</strong> <span lang="ja">VOICEVOX:青山龍星, VOICEVOX:雀松朱司, VOICEVOX:麒ヶ島宗麟, VOICEVOX:九州そら</span></li>
+<li><strong>Sonnet 5.6:</strong> <span lang="ja">VOICEVOX:玄野武宏, VOICEVOX:青山龍星, VOICEVOX:麒ヶ島宗麟, VOICEVOX:剣崎雌雄</span>. Instrument samples: FluidR3 GM, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, via gleitz/midi-js-soundfonts</li>
+<li><strong>Opus 5.5 and Opus 5.6 medium:</strong> voices by Kokoro TTS</li>
+<li><strong>All Opus games:</strong> music rendered with the GeneralUser GS soundfont by S. Christian Collins</li>
+</ul>
+<p>Other credits are in each game’s folder. This page’s headline font is Dela Gothic One (<a href="site/dela-OFL.txt">SIL OFL</a>).</p>
+</section>
+</div></div></footer>
+
+<script>
+{
+const G=[
+['opus56-high','Opus 5.6 high','9','$19.34','47m 55s','A pilot shouting “Vyber Five!!”'],
+['opus56-xhigh','Opus 5.6 xhigh','8.8','$19.24','54m 34s','A pilot shouting “Thunder Horn!!”'],
+['opus55-high','Opus 5.5','8.7','$10.90','32m 29s','A pilot calling “Docking on!”'],
+['opus56-medium','Opus 5.6 medium','8.7','$11.49','34m 7s','The robot punching over its logo'],
+['sonnet56-high','Sonnet 5.6','8.3','$7.50','33m 8s','The robot posing under its logo'],
+['fable52-high','Fable 5.2','7.2','$40.82','1h 18m 4s','The robot posing over “Vyber 5, go!”'],
+['astra-high','Astra 6.3','7.0','~$4.83','15m 49s','A pilot shouting “Rocket Fist!”','Runs slowly during the launch. Voices come from your browser and may be missing.'],
+['gemini-4-neon-high','Gemini Neon 4','5.3','~$3.25–3.95 (disputed)','20m 20s','A pilot shouting “Vyber Five, activate!!”'],
+['carbon-high','Gemini Carbon 4','4.5','~$5.67 (disputed)','38m 28s','The robot raising a glowing sword','May run slowly on some machines. Voices come from your browser and may be missing.'],
+];
+document.getElementById('games').innerHTML=G.map(([d,n,s,c,t,alt,note])=>`<li>
+<img src="site/${d}.webp" width="960" height="540" alt="${alt}">
+<div class="top"><h3>${n}</h3><span class="score" aria-label="Score ${s} out of 10">${s}</span></div>
+<p class="meta">Built in ${t} for ${c}</p>${note?`<p class="meta">${note}</p>`:''}
+<div class="play"><a href="${d}/game/" aria-label="Play the ${n} version">Play</a></div></li>`).join('');
+const F=[['opus56-high','42% 0%;transform-origin:50% 0'],['opus55-high','45% 40%'],['opus56-xhigh','25% 50%'],['astra-high','50% 40%'],['sonnet56-high','50% 60%']];
+document.getElementById('faces').innerHTML=F.map(([d,p])=>{const n=G.find(g=>g[0]===d)[1];return `<a href="${d}/game/" aria-label="Play the ${n} version"><img src="site/${d}.webp" alt="" style="object-position:${p}"></a>`}).join('');
+}
+</script>
+</body>
+</html>

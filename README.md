@@ -39,7 +39,9 @@ Opus 5.6 did the scoring, **including of its own three entries**, so treat the r
 
 ## Play the games
 
-Each game is in its own `<model>-<effort>/game` folder. For example:
+Play them all in your browser at <https://baleboy.github.io/robobench/>. The games contain flashing lights and have sound.
+
+To run them locally instead: each game is in its own `<model>-<effort>/game` folder. For example:
 
 ```sh
 cd opus56-high/game
